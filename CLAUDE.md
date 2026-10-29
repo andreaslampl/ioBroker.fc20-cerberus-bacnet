@@ -71,6 +71,10 @@ ioBroker adapter for Siemens Cerberus PRO fire panels over BACnet/IP. Owner's pa
 - With 0.3.3 the owner reports switching works with one command again. Exact cause not proven
   (0.3.1 confirm loop / 0.3.2 port handling / restart); the command log lines stay for diagnosis.
 
+- 0.4.0: owner asked to set the client's vendor ID (wants 7) and vendor name (empty = only the ID): config `vendorId`
+  (0-65535, default 0) / `vendorName` (default 'ioBroker'), used in I-Am and the device object's VENDOR_IDENTIFIER /
+  VENDOR_NAME (empty string when empty). Not yet confirmed on the real panel.
+
 ## Conventions
 
 - UI texts and README in German, code and comments in English.

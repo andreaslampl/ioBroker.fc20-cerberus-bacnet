@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "fc20-cerberus-bacnet",
-    "version": "0.3.3",
+    "version": "0.4.0",
     "news": {
+      "0.4.0": {
+        "en": "Own vendor ID and vendor name of the BACnet client adjustable (e.g. 7 = Siemens; empty name = only the ID)",
+        "de": "Hersteller-ID (Vendor-ID) und Herstellername des BACnet-Clients einstellbar (z. B. 7 = Siemens; leerer Name = nur die ID)"
+      },
       "0.3.3": {
         "en": "Log shows what the panel reports after switching a detector (diagnosis)",
         "de": "Das Log zeigt, was die Zentrale nach dem Ab-/Einschalten meldet (Diagnose)"
@@ -85,6 +89,8 @@
     "host": "",
     "deviceId": 1,
     "clientId": 10,
+    "vendorId": 0,
+    "vendorName": "ioBroker",
     "localPort": 47808,
     "bind": "",
     "pollInterval": 30,

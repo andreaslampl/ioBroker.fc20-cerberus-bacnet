@@ -40,6 +40,8 @@ class CerberusBacnet extends utils.Adapter {
             port: Number(this.config.localPort) || 47808,
             bind: String(this.config.bind || '').trim(),
             timeout: (Number(this.config.timeout) || 6) * 1000,
+            vendorId: Math.min(65535, Math.max(0, Math.round(Number(this.config.vendorId) || 0))),
+            vendorName: this.config.vendorName === undefined ? 'ioBroker' : String(this.config.vendorName).trim().slice(0, 60),
             log: this.log,
         });
         this.link.on('error', err => {

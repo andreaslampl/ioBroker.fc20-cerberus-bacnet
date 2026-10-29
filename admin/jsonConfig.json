@@ -28,6 +28,24 @@
       "sm": 3,
       "newLine": true
     },
+    "vendorId": {
+      "type": "number",
+      "label": "Vendor ID of the client",
+      "help": "0 = none/ASHRAE, 7 = Siemens",
+      "default": 0,
+      "min": 0,
+      "max": 65535,
+      "xs": 6,
+      "sm": 3
+    },
+    "vendorName": {
+      "type": "text",
+      "label": "Vendor name of the client",
+      "help": "empty = no name (only the ID)",
+      "default": "ioBroker",
+      "xs": 6,
+      "sm": 3
+    },
     "localPort": {
       "type": "port",
       "label": "Local UDP port",

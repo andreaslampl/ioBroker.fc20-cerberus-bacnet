@@ -16,5 +16,9 @@
   "Register as foreign device at the panel (BBMD)": "Register as foreign device at the panel (BBMD)",
   "Needed when ioBroker and the panel are in different subnets/VLANs; requires 'BBMD freigeben' in the panel": "Needed when ioBroker and the panel are in different subnets/VLANs; requires 'BBMD freigeben' in the panel",
   "Show all objects (also internal ones)": "Show all objects (also internal ones)",
-  "Internal objects of the panel: BACnet line summaries, cause/effect groups, firmware tools ...": "Internal objects of the panel: BACnet line summaries, cause/effect groups, firmware tools ..."
+  "Internal objects of the panel: BACnet line summaries, cause/effect groups, firmware tools ...": "Internal objects of the panel: BACnet line summaries, cause/effect groups, firmware tools ...",
+  "Vendor ID of the client": "Vendor ID of the client",
+  "0 = none/ASHRAE, 7 = Siemens": "0 = none/ASHRAE, 7 = Siemens",
+  "Vendor name of the client": "Vendor name of the client",
+  "empty = no name (only the ID)": "empty = no name (only the ID)"
 }

@@ -33,6 +33,7 @@ Benötigt Node.js 20 oder neuer.
 | IP-Adresse der Zentrale | z. B. `192.168.1.50` (optional `:Port`, Standard 47808) |
 | BACnet-Geräte-ID der Zentrale | Device-Instanznummer, z. B. `1` |
 | BACnet-Client-ID | wie in der Zentrale beim BACnet-Klienten eingetragen, z. B. `10` |
+| Hersteller-ID / Herstellername | wie sich der Adapter bei der Zentrale meldet (I-Am und eigenes Device-Objekt). Standard 0 / „ioBroker“; z. B. 7 = Siemens. Leerer Name = nur die ID |
 | Lokaler UDP-Port | Standard `47808`; der Port darf auf dem ioBroker-Server nicht von anderer BACnet-Software belegt sein |
 | Abfrage alle | Standard 30 s |
 | Befehle erlauben | **aus** = nur lesen; an = Rücksetzen, Akustik ab, Ab-/Einschalten, Ausgänge |

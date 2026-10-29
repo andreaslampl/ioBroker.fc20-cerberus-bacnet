@@ -20,11 +20,11 @@ async function until(fn, ms = 5000) {
     }
 }
 
-async function setup(t, fakeOptions = {}) {
+async function setup(t, fakeOptions = {}, linkOptions = {}) {
     const port = nextPort;
     nextPort += 2;
     const fake = fakePanel({ port, ...fakeOptions });
-    const link = new BacnetLink({ deviceId: 10, port: port + 1, bind: '127.0.0.1', timeout: 1500, log: quiet });
+    const link = new BacnetLink({ deviceId: 10, port: port + 1, bind: '127.0.0.1', timeout: 1500, log: quiet, ...linkOptions });
     const panel = new Panel({ link, address: `127.0.0.1:${port}`, deviceId: 1, log: quiet, pollInterval: 100000 });
     const changes = [];
     panel.on('change', o => changes.push(`${o.key}=${o.presentValue}`));
@@ -108,6 +108,21 @@ test('our own device answers Who-Is and ReadProperty like a BACnet client device
     probe.on('iAm', c => iams.push(c.payload.deviceId));
     probe.whoIs(target);
     await until(() => iams.includes(10));
+});
+
+test('own vendor ID and name (owner: 7 = Siemens), empty name = only the ID', async t => {
+    const { link } = await setup(t, {}, { vendorId: 7, vendorName: '' });
+    const probe = new (Bacnet.default)({ port: nextPort++, interface: '127.0.0.1', apduTimeout: 1500 });
+    t.after(() => probe.close());
+    const target = { address: `127.0.0.1:${link.port}` };
+    const id = await probe.readProperty(target, { type: OT.DEVICE, instance: 10 }, Bacnet.PropertyIdentifier.VENDOR_IDENTIFIER);
+    assert.equal(id.values[0].value, 7);
+    const name = await probe.readProperty(target, { type: OT.DEVICE, instance: 10 }, Bacnet.PropertyIdentifier.VENDOR_NAME);
+    assert.equal(name.values[0].value, '');
+    const iams = [];
+    probe.on('iAm', c => iams.push(c.payload.vendorId));
+    probe.whoIs(target);
+    await until(() => iams.includes(7));
 });
 
 test('panel offline: no crash, comes online later', async t => {
