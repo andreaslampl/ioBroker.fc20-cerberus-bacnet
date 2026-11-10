@@ -75,6 +75,11 @@ ioBroker adapter for Siemens Cerberus PRO fire panels over BACnet/IP. Owner's pa
   (0-65535, default 0) / `vendorName` (default 'ioBroker'), used in I-Am and the device object's VENDOR_IDENTIFIER /
   VENDOR_NAME (empty string when empty). Not yet confirmed on the real panel.
 
+- Field (a colleague's FC20): detectors showed only "Melder 10/1" although the programming had texts - the texts were on the loop
+  devices in the HARDWARE tree; BACnet points (LP_SENSOR_…) carry the customer text of the DETECTION tree in DESCRIPTION (one
+  point with a detection-tree text showed it). Advice: enter the texts in the detection tree; fallback idea (not built): names
+  from hardware / zone objects if the owner sends their object folders.
+
 ## Conventions
 
 - UI texts and README in German, code and comments in English.
