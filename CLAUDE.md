@@ -79,6 +79,9 @@ ioBroker adapter for Siemens Cerberus PRO fire panels over BACnet/IP. Owner's pa
   devices in the HARDWARE tree; BACnet points (LP_SENSOR_…) carry the customer text of the DETECTION tree in DESCRIPTION (one
   point with a detection-tree text showed it). Advice: enter the texts in the detection tree; fallback idea (not built): names
   from hardware / zone objects if the owner sends their object folders.
+- 0.4.1 field: panel showed "Batterie schwach" for one detector; BACnet reported life safety state 16 (abnormal) without the fault
+  flag, so SmartView listed it green ("Abnormal") and summary.fault stayed false -> 16 is in FAULT_STATES, text "Abnormal (Wartung,
+  z. B. Batterie)".
 
 ## Conventions
 

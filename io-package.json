@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "fc20-cerberus-bacnet",
-    "version": "0.4.0",
+    "version": "0.4.1",
     "news": {
+      "0.4.1": {
+        "en": "Life safety state 'abnormal' (e.g. detector battery low) counts as fault; clearer text",
+        "de": "Melderzustand „Abnormal“ (z. B. Batterie schwach) zählt als Störung; verständlicherer Text"
+      },
       "0.4.0": {
         "en": "Own vendor ID and vendor name of the BACnet client adjustable (e.g. 7 = Siemens; empty name = only the ID)",
         "de": "Hersteller-ID (Vendor-ID) und Herstellername des BACnet-Clients einstellbar (z. B. 7 = Siemens; leerer Name = nur die ID)"
