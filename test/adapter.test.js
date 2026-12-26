@@ -111,7 +111,8 @@ test('adapter (read only): objects, summary, alarm by COV, commands refused', as
     await until(() => s['summary.fault'].val === true);
     assert.equal(s['summary.faultList'].val, 'Melder Wohnraum');
 
-    assert.equal(s['objects.melder.melder_wohnraum.reliability'].val, 'Keine Störung (0)');
+    assert.equal(s['objects.sounder.sockel_sounder_melder_wohnraum.reliability'].val, 'Keine Störung (0)');
+    assert.equal(s['objects.melder.melder_wohnraum.reliability'].val, 'Keine Angabe der Zentrale (0)'); // in fault (pv 3)
     // battery low: abnormal state, cause in Reliability (only read by polling)
     Object.assign(fake.objects.get(`${OT.LIFE_SAFETY_POINT}:2`), { pv: 16, flags: 0, rel: 7 });
     await adapter.panel.poll();
