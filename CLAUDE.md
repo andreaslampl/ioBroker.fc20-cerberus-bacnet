@@ -86,6 +86,8 @@ ioBroker adapter for Siemens Cerberus PRO fire panels over BACnet/IP. Owner's pa
   Trying RELIABILITY instead: read with every poll for life safety objects (`_statusProps`, not carried by COV), states
   `reliability` (German text + code, >= 64 manufacturer specific) / `reliabilityCode`, appended to the change log line. Which
   code the FC2040 sends for "battery low" is not known yet - ask the owner for the value of Brand Wohnzimmer.
+  Field result: battery low = present value 16 (abnormal), statusFlags fault, Reliability 0 -> the panel gives no cause and no
+  battery level over BACnet. 0.4.3: reliability text "Keine Angabe der Zentrale (0)" while the object is faulted.
 
 ## Conventions
 

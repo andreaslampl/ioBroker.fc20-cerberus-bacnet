@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "fc20-cerberus-bacnet",
-    "version": "0.4.2",
+    "version": "0.4.3",
     "news": {
+      "0.4.3": {
+        "en": "reliability shows 'no cause given by the panel' instead of 'no fault' when the object is faulted",
+        "de": "reliability zeigt „Keine Angabe der Zentrale“ statt „Keine Störung“, wenn der Melder gestört ist"
+      },
       "0.4.2": {
         "en": "Detectors and zones: new states reliability / reliabilityCode (cause of a fault as reported by the panel)",
         "de": "Melder und Zonen: neue Datenpunkte reliability / reliabilityCode (Ursache einer Störung laut Zentrale)"

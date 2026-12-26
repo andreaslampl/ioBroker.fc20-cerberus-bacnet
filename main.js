@@ -232,7 +232,7 @@ class CerberusBacnet extends utils.Adapter {
         if (o.lifeSafety) {
             await this._set(`${p}.preAlarm`, f.preAlarm);
             await this._set(`${p}.mode`, o.mode === undefined ? null : o.mode);
-            await this._set(`${p}.reliability`, T.reliabilityText(o.reliability));
+            await this._set(`${p}.reliability`, T.reliabilityText(o.reliability, f.fault || f.alarm || f.preAlarm));
             await this._set(`${p}.reliabilityCode`, typeof o.reliability === 'number' ? o.reliability : null);
         }
     }

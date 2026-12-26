@@ -119,6 +119,11 @@ test('adapter (read only): objects, summary, alarm by COV, commands refused', as
     assert.equal(s['objects.melder.melder_flur.reliability'].val, 'Sonstige Störung (7)');
     assert.equal(s['objects.melder.melder_flur.fault'].val, true);
     assert.match(s['summary.lastChange'].val, /Melder Flur: Abnormal .* - Sonstige Störung \(7\)/);
+    // like the real FC2040 with battery low: abnormal, but Reliability 0
+    fake.objects.get(`${OT.LIFE_SAFETY_POINT}:2`).rel = 0;
+    await adapter.panel.poll();
+    await until(() => s['objects.melder.melder_flur.reliabilityCode'].val === 0);
+    assert.equal(s['objects.melder.melder_flur.reliability'].val, 'Keine Angabe der Zentrale (0)');
 
     await adapter.onStateChange(`${ns}.panel.reset`, { val: true, ack: false });
     assert.match(adapter.warnings.join('\n'), /Commands are switched off/);
