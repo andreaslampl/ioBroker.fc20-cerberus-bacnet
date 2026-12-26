@@ -52,6 +52,8 @@ function fakePanel({ port, deviceId = 1, clientId = 10, noRpm = false, shortList
                 return o.pv === undefined ? null : [{ type: T.ENUMERATED, value: 0 }];
             case P.OUT_OF_SERVICE:
                 return o.pv === undefined ? null : [{ type: T.BOOLEAN, value: false }];
+            case P.RELIABILITY:
+                return o.mode === undefined ? null : [{ type: T.ENUMERATED, value: o.rel || 0 }];
             case P.MODE:
                 return o.mode === undefined ? null : [{ type: T.ENUMERATED, value: o.mode }];
             case P.ACCEPTED_MODES:

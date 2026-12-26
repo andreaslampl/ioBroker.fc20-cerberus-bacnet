@@ -111,6 +111,15 @@ test('adapter (read only): objects, summary, alarm by COV, commands refused', as
     await until(() => s['summary.fault'].val === true);
     assert.equal(s['summary.faultList'].val, 'Melder Wohnraum');
 
+    assert.equal(s['objects.melder.melder_wohnraum.reliability'].val, 'Keine Störung (0)');
+    // battery low: abnormal state, cause in Reliability (only read by polling)
+    Object.assign(fake.objects.get(`${OT.LIFE_SAFETY_POINT}:2`), { pv: 16, flags: 0, rel: 7 });
+    await adapter.panel.poll();
+    await until(() => s['objects.melder.melder_flur.reliabilityCode'].val === 7);
+    assert.equal(s['objects.melder.melder_flur.reliability'].val, 'Sonstige Störung (7)');
+    assert.equal(s['objects.melder.melder_flur.fault'].val, true);
+    assert.match(s['summary.lastChange'].val, /Melder Flur: Abnormal .* - Sonstige Störung \(7\)/);
+
     await adapter.onStateChange(`${ns}.panel.reset`, { val: true, ack: false });
     assert.match(adapter.warnings.join('\n'), /Commands are switched off/);
     assert.ok(!fake.calls.some(c => c.startsWith('LSO')));

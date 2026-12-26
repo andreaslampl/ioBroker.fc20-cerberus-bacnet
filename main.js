@@ -195,6 +195,8 @@ class CerberusBacnet extends utils.Adapter {
         };
         if (o.lifeSafety) {
             states.preAlarm = ro({ en: 'Pre-alarm', de: 'Voralarm' }, 'boolean', 'indicator.alarm');
+            states.reliability = ro({ en: 'Reliability (cause of a fault)', de: 'Zuverlässigkeit (Ursache einer Störung)' }, 'string', 'text');
+            states.reliabilityCode = ro({ en: 'Reliability code', de: 'Zuverlässigkeit (Code)' }, 'number', 'value');
             const modes = o.acceptedModes.length ? o.acceptedModes : [o.mode].filter(m => m !== undefined);
             states.mode = ro({ en: 'Mode', de: 'Betriebsart' }, 'number', 'level.mode', {
                 write: this.control,
@@ -230,6 +232,8 @@ class CerberusBacnet extends utils.Adapter {
         if (o.lifeSafety) {
             await this._set(`${p}.preAlarm`, f.preAlarm);
             await this._set(`${p}.mode`, o.mode === undefined ? null : o.mode);
+            await this._set(`${p}.reliability`, T.reliabilityText(o.reliability));
+            await this._set(`${p}.reliabilityCode`, typeof o.reliability === 'number' ? o.reliability : null);
         }
     }
 
@@ -258,7 +262,8 @@ class CerberusBacnet extends utils.Adapter {
         const flags = JSON.stringify(this._flags(o));
         const important = flags !== this.lastFlags.get(o.key);
         this.lastFlags.set(o.key, flags);
-        const text = `${this._label(o)}: ${this._stateText(o)}${o.disabled ? ' (abgeschaltet)' : ''}`;
+        const rel = o.lifeSafety && typeof o.reliability === 'number' && o.reliability !== 0 ? ` - ${T.reliabilityText(o.reliability)}` : '';
+        const text = `${this._label(o)}: ${this._stateText(o)}${rel}${o.disabled ? ' (abgeschaltet)' : ''}`;
         // alarm/fault/disablement always; other changes only once the values after connecting are in
         if (important || Date.now() > this.quietUntil) {
             await this.setState('summary.lastChange', text, true);

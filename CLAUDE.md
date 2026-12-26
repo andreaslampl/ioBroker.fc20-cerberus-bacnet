@@ -82,6 +82,10 @@ ioBroker adapter for Siemens Cerberus PRO fire panels over BACnet/IP. Owner's pa
 - 0.4.1 field: panel showed "Batterie schwach" for one detector; BACnet reported life safety state 16 (abnormal) without the fault
   flag, so SmartView listed it green ("Abnormal") and summary.fault stayed false -> 16 is in FAULT_STATES, text "Abnormal (Wartung,
   z. B. Batterie)".
+- 0.4.2: owner asked for the battery level - BACnet life safety points have none (and the FC2040 exposes no analog objects).
+  Trying RELIABILITY instead: read with every poll for life safety objects (`_statusProps`, not carried by COV), states
+  `reliability` (German text + code, >= 64 manufacturer specific) / `reliabilityCode`, appended to the change log line. Which
+  code the FC2040 sends for "battery low" is not known yet - ask the owner for the value of Brand Wohnzimmer.
 
 ## Conventions
 

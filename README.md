@@ -85,6 +85,7 @@ Kundentexte (z. B. „Stich 21“ auf zwei Linienkarten) bekommen die Adresse da
 | `state` | Zustand als Text (Ruhe, Alarm, Störung, …) |
 | `value` | Rohwert; bei Ausgängen mit „Befehle erlauben“ schaltbar (leer = Befehl zurücknehmen) |
 | `alarm`, `preAlarm`, `fault`, `disabled` | Einzelzustände |
+| `reliability`, `reliabilityCode` | Melder/Zonen: Ursache einer Störung laut Zentrale (BACnet „Reliability“, z. B. „Kommunikationsfehler (12)“; Codes ab 64 = Siemens-eigen). Wird bei jeder Abfrage gelesen |
 | `mode` | Betriebsart (z. B. Ein/Aus = eingeschaltet/abgeschaltet); mit „Befehle erlauben“ schreibbar |
 | `reset`, `silence` | Knöpfe (nur mit „Befehle erlauben“) |
 

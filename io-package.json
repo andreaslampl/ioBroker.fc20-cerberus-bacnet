@@ -1,8 +1,12 @@
 {
   "common": {
     "name": "fc20-cerberus-bacnet",
-    "version": "0.4.1",
+    "version": "0.4.2",
     "news": {
+      "0.4.2": {
+        "en": "Detectors and zones: new states reliability / reliabilityCode (cause of a fault as reported by the panel)",
+        "de": "Melder und Zonen: neue Datenpunkte reliability / reliabilityCode (Ursache einer Störung laut Zentrale)"
+      },
       "0.4.1": {
         "en": "Life safety state 'abnormal' (e.g. detector battery low) counts as fault; clearer text",
         "de": "Melderzustand „Abnormal“ (z. B. Batterie schwach) zählt als Störung; verständlicherer Text"
